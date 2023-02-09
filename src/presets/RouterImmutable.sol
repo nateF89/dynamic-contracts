@@ -1,17 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
 pragma solidity ^0.8.0;
 
-import "./TWRouter.sol";
+import "./BaseRouter.sol";
 
-contract RouterImmutable is TWRouter {
-    /*///////////////////////////////////////////////////////////////
-                    Constructor + initializer logic
-    //////////////////////////////////////////////////////////////*/
-
-    constructor(address _pluginRegistry, string[] memory _pluginNames) TWRouter(_pluginRegistry, _pluginNames) {}
+contract RouterImmutable is BaseRouter {
+    
+    constructor(Plugin[] memory _plugins) BaseRouter(_plugins) {}
 
     /*///////////////////////////////////////////////////////////////
-                        Internal functions
+                            Overrides
     //////////////////////////////////////////////////////////////*/
 
     /// @dev Returns whether plug-in can be set in the given execution context.
